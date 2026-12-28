@@ -4,7 +4,9 @@ import org.springframework.stereotype.Service;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class CategoryService
@@ -18,14 +20,18 @@ public class CategoryService
 
     public List<Category> getAllCategories()
     {
-        // get all categories
-        return null;
+        List<Category> categories= new ArrayList<>();
+        categories = categoryRepository.findAll();
+        //todo: If the list empty throw an exception and return 404 not found
+        return categories;
     }
 
+    //Return category by its id
     public Category getById(int categoryId)
     {
-        // get category by id
-        return null;
+        Category category = categoryRepository.findById(categoryId).orElse(null);
+        //todo: If the list empty throw an exception and return 404 not found
+        return category;
     }
 
     public Category create(Category category)

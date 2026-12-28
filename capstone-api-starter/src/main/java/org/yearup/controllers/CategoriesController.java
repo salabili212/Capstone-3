@@ -1,20 +1,24 @@
 package org.yearup.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 import org.yearup.models.Category;
 import org.yearup.models.Product;
 import org.yearup.service.CategoryService;
 import org.yearup.service.ProductService;
 
+import java.util.ArrayList;
 import java.util.List;
 
-// add the annotations to make this a REST controller
-// add the annotation to make this controller the endpoint for the following url
-    // http://localhost:8080/categories
-// add annotation to allow cross site origin requests
+
+
+//The annotations make this a REST controller
+@RestController
+//The annotation make this controller the endpoint for the following url
+@RequestMapping("/categories")
+//Allow cross site origin requestsI finsh
+@CrossOrigin
 public class CategoriesController
 {
     private CategoryService categoryService;
@@ -22,19 +26,27 @@ public class CategoriesController
 
 
     // create an Autowired constructor to inject the categoryService and productService
-
-    // add the appropriate annotation for a get action
-    public List<Category> getAll()
-    {
-        // find and return all categories
-        return null;
+    @Autowired
+    public CategoriesController(CategoryService categoryService, ProductService productService){
+        this.categoryService = categoryService;
+        this.productService = productService;
     }
 
-    // add the appropriate annotation for a get action
-    public Category getById(@PathVariable int id)
+    //getAll method return all the categories
+    @GetMapping("")
+    public ResponseEntity<List<Category>> getAll()
     {
-        // get the category by id
-        return null;
+        List<Category> categories = new ArrayList<>();
+        categories = categoryService.getAllCategories();
+        return ResponseEntity.status(200).body(categories);
+    }
+
+    // getById method return the category by its ID
+    @GetMapping("/{id}")
+    public ResponseEntity<Category> getById(@PathVariable int id)
+    {
+        Category category = categoryService.getById(id);
+        return ResponseEntity.status(200).body(category);
     }
 
     // the url to return all products in category 1 would look like this

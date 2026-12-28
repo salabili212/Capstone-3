@@ -8,7 +8,8 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Service
-public class ProductService
+public class
+ProductService
 {
     private final ProductRepository productRepository;
 

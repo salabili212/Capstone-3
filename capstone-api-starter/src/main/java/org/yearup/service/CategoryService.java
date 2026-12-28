@@ -34,20 +34,34 @@ public class CategoryService
         return category;
     }
 
+    //create Method it does add a new Category to the categories table
     public Category create(Category category)
     {
-        // create a new category
-        return null;
+        return categoryRepository.save(category);
     }
 
-    public Category update(int categoryId, Category category)
+    // Returns the existing category with updated information or throws an exception if the category does not exist.
+    public Category update(int categoryId, Category newCategory)
     {
         // update category and return the updated category
-        return null;
+        Category oldCategory = categoryRepository.findById(categoryId).orElse(null);
+        if (oldCategory == null){
+            //todo:throw an exception to show let the admin know there is no category with the same id to update
+        }
+        oldCategory.setName(newCategory.getName());
+        oldCategory.setDescription(newCategory.getDescription());
+
+        return oldCategory;
     }
 
     public void delete(int categoryId)
     {
         // delete category
+
+        Category deletedCategory = categoryRepository.findById(categoryId).orElse(null);
+        if (deletedCategory == null){
+            //todo:throw an exception to show that category does not exist
+        }
+        categoryRepository.delete(deletedCategory);
     }
 }

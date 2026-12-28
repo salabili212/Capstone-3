@@ -34,6 +34,7 @@ ProductService
 
     public List<Product> listByCategoryId(int categoryId)
     {
+        //todo:Add exception if no products is there
         return productRepository.findByCategoryId(categoryId);
     }
 

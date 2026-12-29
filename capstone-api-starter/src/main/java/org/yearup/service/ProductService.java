@@ -18,7 +18,7 @@ ProductService
         this.productRepository = productRepository;
     }
 
-    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory)
+    public List<Product> search(Integer categoryId, BigDecimal minPrice, BigDecimal maxPrice, String subCategory , boolean isFeatured)
     {
         List<Product> products = categoryId != null
                 ? productRepository.findByCategoryId(categoryId)
@@ -28,7 +28,7 @@ ProductService
                        .filter(p -> minPrice == null || p.getPrice().compareTo(minPrice) >= 0)
                        .filter(p -> maxPrice == null || p.getPrice().compareTo(maxPrice) <= 0)
                        .filter(p -> subCategory == null || subCategory.equalsIgnoreCase(p.getSubCategory()))
-                       .filter(Product::isFeatured)
+                       .filter(p -> isFeatured || !isFeatured)
                        .toList();
     }
 
@@ -45,7 +45,6 @@ ProductService
 
     public Product create(Product product)
     {
-        product.setProductId(0);
         return productRepository.save(product);
     }
 
@@ -54,11 +53,12 @@ ProductService
         Product existing = productRepository.findById(productId).orElseThrow();
         existing.setName(product.getName());
         existing.setPrice(product.getPrice());
-        existing.setCategoryId(product.getCategoryId());
         existing.setDescription(product.getDescription());
         existing.setSubCategory(product.getSubCategory());
         existing.setFeatured(product.isFeatured());
         existing.setImageUrl(product.getImageUrl());
+        existing.setStock(product.getStock());
+
         return productRepository.save(existing);
     }
 

@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
-@RequestMapping("products")
+@RequestMapping("/products")
 @CrossOrigin
 public class ProductsController
 {
@@ -28,9 +28,10 @@ public class ProductsController
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
                                 @RequestParam(name="minPrice", required = false) BigDecimal minPrice,
                                 @RequestParam(name="maxPrice", required = false) BigDecimal maxPrice,
-                                @RequestParam(name="subCategory", required = false) String subCategory)
+                                @RequestParam(name="subCategory", required = false) String subCategory,
+                                @RequestParam(name="isFeatured", required = false) boolean isFeatured)
     {
-        return productService.search(categoryId, minPrice, maxPrice, subCategory);
+        return productService.search(categoryId, minPrice, maxPrice, subCategory,isFeatured);
     }
 
     @GetMapping("{id}")
@@ -45,12 +46,12 @@ public class ProductsController
         return product;
     }
 
-    @PostMapping()
+    @PostMapping("")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
     {
         Product saved = productService.create(product);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+        return ResponseEntity.status(201).body(saved);
     }
 
     @PutMapping("{id}")

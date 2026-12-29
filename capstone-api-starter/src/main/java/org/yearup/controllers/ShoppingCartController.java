@@ -1,5 +1,9 @@
 package org.yearup.controllers;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import org.yearup.models.ShoppingCart;
 import org.yearup.models.User;
 import org.yearup.service.ShoppingCartService;
@@ -9,11 +13,21 @@ import java.security.Principal;
 
 // convert this class to a REST controller
 // only logged in users should have access to these actions
+@RestController
+@PreAuthorize("hasRole('ROLE_USER')")
+@RequestMapping("/cart")
 public class ShoppingCartController
 {
     // a shopping cart controller depends on the service layer
     private ShoppingCartService shoppingCartService;
-    private UserService userService;
+    private final UserService userService;
+
+    @Autowired
+    public ShoppingCartController(UserService userService){
+        this.userService = userService;
+    }
+
+
 
 
 

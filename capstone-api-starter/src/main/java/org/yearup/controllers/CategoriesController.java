@@ -51,7 +51,7 @@ public class CategoriesController
 
     //The method Retrieve all products using the CategoryId
     @GetMapping("{categoryId}/products")
-    public ResponseEntity<List<Product>> getProductsById(@PathVariable int categoryId)
+    public ResponseEntity<List<Product>> getProductsByCategoryId(@PathVariable int categoryId)
     {
         List<Product> products = productService.listByCategoryId(categoryId);
         return ResponseEntity.status(200).body(products);

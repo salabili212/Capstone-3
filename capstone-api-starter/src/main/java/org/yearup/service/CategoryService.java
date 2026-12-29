@@ -1,6 +1,8 @@
 package org.yearup.service;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.Category;
 import org.yearup.repository.CategoryRepository;
 
@@ -22,7 +24,6 @@ public class CategoryService
     {
         List<Category> categories= new ArrayList<>();
         categories = categoryRepository.findAll();
-        //todo: If the list empty throw an exception and return 404 not found
         return categories;
     }
 
@@ -30,7 +31,9 @@ public class CategoryService
     public Category getById(int categoryId)
     {
         Category category = categoryRepository.findById(categoryId).orElse(null);
-        //todo: If the list empty throw an exception and return 404 not found
+        if (category == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
         return category;
     }
 
@@ -46,12 +49,14 @@ public class CategoryService
         // update category and return the updated category
         Category oldCategory = categoryRepository.findById(categoryId).orElse(null);
         if (oldCategory == null){
-            //todo:throw an exception to show let the admin know there is no category with the same id to update
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         oldCategory.setName(newCategory.getName());
         oldCategory.setDescription(newCategory.getDescription());
+        categoryRepository.save(oldCategory);
 
-        return oldCategory;
+        return categoryRepository.save(oldCategory);
+
     }
 
     public void delete(int categoryId)
@@ -60,7 +65,7 @@ public class CategoryService
 
         Category deletedCategory = categoryRepository.findById(categoryId).orElse(null);
         if (deletedCategory == null){
-            //todo:throw an exception to show that category does not exist
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
         categoryRepository.delete(deletedCategory);
     }

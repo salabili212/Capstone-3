@@ -64,4 +64,10 @@ public class ShoppingCartService
 
         return shoppingCartItem;
     }
+
+
+
+    public ShoppingCart addProductToCart(int productId, int userId){
+
+    }
 }

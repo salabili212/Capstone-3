@@ -23,6 +23,7 @@ public class ShoppingCartService
         this.productService = productService;
     }
 
+    // Builds the shopping cart using the products and quantities associated with the given user ID.
     public ShoppingCart getByUserId(int userId)
     {
         // load the user's cart rows, look up each product, and build the ShoppingCart
@@ -40,21 +41,27 @@ public class ShoppingCartService
                         ,shoppingCart);
 
                 shoppingCart.add(shoppingCartItem);
-
-
             };
         }
-
-
-
-        return null;
+        return shoppingCart;
     }
 
     // add additional methods here
 
+    // Creates a shopping cart item and combines quantities if the product already exists in the cart.
     private ShoppingCartItem addItemsToShoppingCartsItems(int productID, int productQuantity,
                                                           ShoppingCart shoppingCart){
-        ShoppingCartItem
+        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+        Product product = productService.getById(productID);
+        int exitingProductQuantity = 0;
 
+        if (shoppingCart.contains(productID)){
+            exitingProductQuantity = shoppingCart.get(productID).getQuantity();
+        }
+
+        shoppingCartItem.setProduct(product);
+        shoppingCartItem.setQuantity(productQuantity + exitingProductQuantity);
+
+        return shoppingCartItem;
     }
 }

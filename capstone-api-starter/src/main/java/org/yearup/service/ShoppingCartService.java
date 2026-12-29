@@ -68,6 +68,14 @@ public class ShoppingCartService
 
 
     public ShoppingCart addProductToCart(int productId, int userId){
+        CartItem cartItem = new CartItem();
+        ShoppingCart shoppingCart;
 
+        cartItem.setProductId(productId);
+        cartItem.setUserId(userId);
+        shoppingCartRepository.save(cartItem);
+
+        shoppingCart = getByUserId(userId);
+        return shoppingCart;
     }
 }

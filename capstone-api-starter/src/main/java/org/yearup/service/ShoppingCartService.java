@@ -1,7 +1,9 @@
 package org.yearup.service;
 
 import org.hibernate.boot.jaxb.hbm.internal.CacheAccessTypeConverter;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 import org.yearup.models.CartItem;
 import org.yearup.models.Product;
 import org.yearup.models.ShoppingCart;
@@ -67,6 +69,7 @@ public class ShoppingCartService
 
 
 
+    // Adds a product to the user's cart and returns the updated shopping cart.
     public ShoppingCart addProductToCart(int productId, int userId){
         CartItem cartItem = new CartItem();
         ShoppingCart shoppingCart;
@@ -76,6 +79,26 @@ public class ShoppingCartService
         shoppingCartRepository.save(cartItem);
 
         shoppingCart = getByUserId(userId);
+        return shoppingCart;
+    }
+
+    // Checks if the product exists in the cart before updating it.
+    public ShoppingCart updateExistingProduct(int newProductId,
+                                              ShoppingCartItem existingShoppingCartItem, int userId){
+        ShoppingCart shoppingCart = getByUserId(userId);
+        int existingProductId = existingShoppingCartItem.getProductId();
+        if (!shoppingCart.contains(existingProductId)){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
+        Product newProduct = productService.getById(newProductId);
+
+        shoppingCartItem.setProduct(newProduct);
+
+
+        shoppingCart.add(shoppingCartItem);
+
         return shoppingCart;
     }
 }

@@ -57,6 +57,7 @@ public class ShoppingCartService
     // Creates a shopping cart item and combines quantities if the product already exists in the cart.
     private ShoppingCartItem addItemsToShoppingCartsItems(int productID, int productQuantity,
                                                           ShoppingCart shoppingCart){
+
         ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
         Product product = productService.getById(productID);
         int exitingProductQuantity = 0;

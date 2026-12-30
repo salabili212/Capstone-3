@@ -18,4 +18,11 @@ public class ProfileService
     {
         return profileRepository.save(profile);
     }
+
+    // Retrieves the user's profile from the database by user ID.
+    public Profile getUserProfile(int userId){
+        Profile userProfile = new Profile();
+        userProfile = profileRepository.getReferenceById(userId);
+        return userProfile;
+    }
 }

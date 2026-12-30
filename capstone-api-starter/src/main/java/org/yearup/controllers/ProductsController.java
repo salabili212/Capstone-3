@@ -23,6 +23,8 @@ public class ProductsController
         this.productService = productService;
     }
 
+    
+    // Retrieve products using optional search filters.
     @GetMapping("")
     @PreAuthorize("permitAll()")
     public List<Product> search(@RequestParam(name="cat", required = false) Integer categoryId,
@@ -34,6 +36,8 @@ public class ProductsController
         return productService.search(categoryId, minPrice, maxPrice, subCategory,isFeatured);
     }
 
+
+    // Retrieve a product by its ID.
     @GetMapping("{id}")
     @PreAuthorize("permitAll()")
     public Product getById(@PathVariable int id)
@@ -46,6 +50,8 @@ public class ProductsController
         return product;
     }
 
+
+    // Allow administrators to add a new product.
     @PostMapping("")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Product> addProduct(@RequestBody Product product)
@@ -54,6 +60,8 @@ public class ProductsController
         return ResponseEntity.status(201).body(saved);
     }
 
+
+    // Allow administrators to update an existing product.
     @PutMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public Product updateProduct(@PathVariable int id, @RequestBody Product product)
@@ -64,6 +72,8 @@ public class ProductsController
         return productService.update(id, product);
     }
 
+
+    // Allow administrators to delete an existing product.
     @DeleteMapping("{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteProduct(@PathVariable int id)

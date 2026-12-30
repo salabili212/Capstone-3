@@ -3,9 +3,7 @@ package org.yearup.models.authentication;
 import jakarta.persistence.*;
 
 import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Entity
 @Table(name = "orders")
@@ -20,11 +18,11 @@ public class Order {
     private int userId;
     private LocalDateTime date;
     private String address;
-    private String City;
+    private String city;
     private String state;
     private String zip;
     @Column(name = "shipping_amount")
-    private BigDecimal shippingCost = BigDecimal.valueOf(5);
+    private BigDecimal shippingAmount = BigDecimal.valueOf(5);
 
 
 
@@ -62,11 +60,11 @@ public class Order {
     }
 
     public String getCity() {
-        return City;
+        return city;
     }
 
     public void setCity(String city) {
-        City = city;
+        this.city = city;
     }
 
     public String getState() {
@@ -85,11 +83,11 @@ public class Order {
         this.zip = zip;
     }
 
-    public BigDecimal getShippingCost() {
-        return shippingCost;
+    public BigDecimal getShippingAmount() {
+        return shippingAmount;
     }
 
-    public void setShippingCost(BigDecimal shippingCost) {
-        this.shippingCost = shippingCost;
+    public void setShippingAmount(BigDecimal shippingAmount) {
+        this.shippingAmount = shippingAmount;
     }
 }

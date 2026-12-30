@@ -2,6 +2,7 @@ package org.yearup.controllers;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -31,16 +32,18 @@ public class OrderController {
 
     @PostMapping("")
     @PreAuthorize("isAuthenticated()")
-    public Order createOrder(Principal principal){
+    // Creates an order for the logged-in user and returns HTTP 201.
+    public ResponseEntity<Order> createOrder(Principal principal){
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
 
         Order userOrder = orderService.createUserOrder(userId);
-
-
+        return ResponseEntity.status(201).body(userOrder);
 
     }
+
+
 
 
 

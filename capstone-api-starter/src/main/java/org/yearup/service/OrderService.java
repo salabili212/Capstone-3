@@ -3,12 +3,13 @@ package org.yearup.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
-import org.yearup.models.Profile;
-import org.yearup.models.ShoppingCart;
+import org.yearup.models.*;
 import org.yearup.models.authentication.Order;
 import org.yearup.repository.OrderRepository;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.List;
 
 
 @Service
@@ -29,8 +30,8 @@ public class OrderService {
     // Creates an order using the user's profile information and saves it to the database.
     public Order createUserOrder(int userId){
         ShoppingCart shoppingCart = shoppingCartService.getByUserId(userId);
-        if(shoppingCart == null){
-            throw new ResponseStatusException(HttpStatus.NO_CONTENT);
+        if(shoppingCart.getItems().isEmpty()){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
 
         LocalDateTime date = LocalDateTime.now();
@@ -43,10 +44,28 @@ public class OrderService {
         order.setZip(userProfile.getZip());
         order.setUserId(userProfile.getUserId());
         order.setDate(date);
+        Order save = orderRepository.save(order);
+
+        createOrderLineItems(shoppingCart,save.getOrderId(),userId);
+        shoppingCartService.deleteAllProductsInShoppingCart(userId);
+
+        return save;
+
+    }
+
+    // Converts shopping cart items into order line items.
+    private void createOrderLineItems(ShoppingCart shoppingCart,int orderId,int userId){
+        OrderLineItems orderLineItems = new OrderLineItems();
+        for (ShoppingCartItem item: shoppingCart.getItems().values()){
+            orderLineItems.setDiscount(item.getDiscountPercent());
+            orderLineItems.setOrderId(orderId);
+            orderLineItems.setProductId(item.getProductId());
+            orderLineItems.setQuantity(item.getQuantity());
+            orderLineItems.setProductPrice(item.getLineTotal());
+
+        }
 
 
-
-        return orderRepository.save(order);
 
     }
 }

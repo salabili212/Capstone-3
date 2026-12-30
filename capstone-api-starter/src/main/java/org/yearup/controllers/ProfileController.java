@@ -28,7 +28,7 @@ public class ProfileController {
     @PreAuthorize("isAuthenticated()")
     // Returns the profile of the currently logged-in user.
     public ResponseEntity<Profile> getProfile(Principal principal){
-        Profile userProfile = new Profile();
+        Profile userProfile;
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
@@ -37,5 +37,21 @@ public class ProfileController {
         return ResponseEntity.status(200).body(userProfile);
 
     }
+
+    @PutMapping("")
+    @PreAuthorize("isAuthenticated()")
+    // Updates the logged-in user's profile and returns the updated profile.
+    public ResponseEntity<Profile> updateProfile(@RequestBody Profile newProfile,Principal principal){
+        Profile userProfile = new Profile();
+        String userName = principal.getName();
+        User user = userService.getByUserName(userName);
+        int userId = user.getId();
+
+        Profile updatedProfile = profileService.updateUserProfile(newProfile,userId);
+
+        return ResponseEntity.status(200).body(updatedProfile);
+
+    }
+
 
 }

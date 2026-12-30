@@ -26,7 +26,6 @@ public class CategoriesController
     private final ProductService productService;
 
 
-    // create an Autowired constructor to inject the categoryService and productService
     @Autowired
     public CategoriesController(CategoryService categoryService, ProductService productService){
         this.categoryService = categoryService;
@@ -59,6 +58,8 @@ public class CategoriesController
 
 
 
+
+    // Allow administrators to create a new category.
     @PostMapping("")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> addCategory(@RequestBody Category category)
@@ -67,9 +68,8 @@ public class CategoriesController
         return ResponseEntity.status(201).body(save);
     }
 
-    // add annotation to call this method for a PUT (update) action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
 
+    // Allow administrators to update an existing category.
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category)
@@ -80,8 +80,7 @@ public class CategoriesController
     }
 
 
-    // add annotation to call this method for a DELETE action - the url path must include the categoryId
-    // add annotation to ensure that only an ADMIN can call this function
+    // Allow administrators to delete a category that has no associated products.
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)

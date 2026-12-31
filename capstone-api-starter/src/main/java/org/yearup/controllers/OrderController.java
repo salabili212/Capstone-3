@@ -19,10 +19,9 @@ import java.security.Principal;
 @RequestMapping("/orders")
 @CrossOrigin
 public class OrderController {
-
-
     private final UserService userService;
     private final OrderService orderService;
+
     @Autowired
     public OrderController(UserService userService,OrderService orderService) {
         this.userService = userService;

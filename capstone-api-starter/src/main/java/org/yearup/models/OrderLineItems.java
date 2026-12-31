@@ -10,6 +10,7 @@ import java.math.BigDecimal;
 public class OrderLineItems {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "order_line_item_id")
     private int id;
     @Column(name = "order_id")
     private int orderId;

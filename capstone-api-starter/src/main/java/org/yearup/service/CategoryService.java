@@ -68,7 +68,7 @@ public class CategoryService
     {
 
         // Check if the category exists and is not linked to any products.
-        if (!categoryRepository.existById(categoryId)){
+        if (!categoryRepository.existsById(categoryId)){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         } else if (productRepository.existsByCategoryId(categoryId)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT);

@@ -11,8 +11,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @Service
-public class
-ProductService
+public class ProductService
 {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
@@ -45,9 +44,9 @@ ProductService
 
     public List<Product> listByCategoryId(int categoryId)
     {
-        if(!productRepository.existsByCategoryId(categoryId)){
+        if(!categoryRepository.existsById(categoryId)){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
-        };
+        }
         return productRepository.findByCategoryId(categoryId);
     }
 
@@ -63,7 +62,7 @@ ProductService
     {
         // Validate product information and category existence before saving.
         if ((product.getName() == null) || product.getName().trim().isEmpty() ||
-                !categoryRepository.existById(product.getCategoryId()) ||
+                !categoryRepository.existsById(product.getCategoryId()) ||
                 (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) < 0) ||
                 product.getStock() < 0 ){
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
@@ -74,11 +73,14 @@ ProductService
     public Product update(int productId, Product product)
     {
 
-        if (!productRepository.existsById(productId) || (product.getName() == null) || product.getName().trim().isEmpty()
-                || !categoryRepository.existById(product.getCategoryId()) ||
+        if (!productRepository.existsById(productId) || !categoryRepository.existsById(product.getCategoryId())){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
+
+        if ((product.getName() == null) || product.getName().trim().isEmpty() ||
                 (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) < 0) ||
                 product.getStock() < 0 ){
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
 
         // Update the existing product while preserving its original ID.

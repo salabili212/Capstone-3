@@ -23,7 +23,7 @@ public class ProductsController
         this.productService = productService;
     }
 
-    
+
     // Retrieve products using optional search filters.
     @GetMapping("")
     @PreAuthorize("permitAll()")
@@ -31,7 +31,7 @@ public class ProductsController
                                 @RequestParam(name="minPrice", required = false) BigDecimal minPrice,
                                 @RequestParam(name="maxPrice", required = false) BigDecimal maxPrice,
                                 @RequestParam(name="subCategory", required = false) String subCategory,
-                                @RequestParam(name="isFeatured", required = false) boolean isFeatured)
+                                @RequestParam(name="isFeatured", required = false) Boolean isFeatured)
     {
         return productService.search(categoryId, minPrice, maxPrice, subCategory,isFeatured);
     }

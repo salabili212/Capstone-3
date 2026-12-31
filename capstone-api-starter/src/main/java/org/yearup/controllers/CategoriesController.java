@@ -14,11 +14,8 @@ import java.util.List;
 
 
 
-//The annotations make this a REST controller
 @RestController
-//The annotation make this controller the endpoint for the following url
 @RequestMapping("/categories")
-// Allows cross-origin requests from frontend applications.
 @CrossOrigin
 public class CategoriesController
 {
@@ -74,7 +71,6 @@ public class CategoriesController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Category> updateCategory(@PathVariable int id, @RequestBody Category category)
     {
-        // update the category by id and return the updated category (200 OK)
         Category updatedCategory = categoryService.update(id,category);
         return ResponseEntity.status(200).body(updatedCategory);
     }
@@ -85,7 +81,6 @@ public class CategoriesController
     @PreAuthorize("hasRole('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCategory(@PathVariable int id)
     {
-        // delete the category by id and return status 204 No Content
         categoryService.delete(id);
         return ResponseEntity.status(204).build();
     }

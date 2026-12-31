@@ -1,9 +1,7 @@
 package org.yearup.service;
 
 
-import org.hibernate.boot.jaxb.hbm.internal.CacheAccessTypeConverter;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ProblemDetail;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -14,7 +12,7 @@ import org.yearup.models.ShoppingCartItem;
 import org.yearup.repository.ShoppingCartRepository;
 
 
-import java.util.ArrayList;
+
 import java.util.List;
 
 @Service
@@ -38,36 +36,34 @@ public class ShoppingCartService
 
 
         ShoppingCart shoppingCart = new ShoppingCart();
-        ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
-        List<CartItem> cartItems = shoppingCartRepository.findAll();
+        ShoppingCartItem shoppingCartItem;
+        List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
         for (CartItem cartItem: cartItems){
-            if(cartItem.getUserId() == userId){
-                shoppingCartItem = addItemsToShoppingCartsItems(cartItem.getProductId(),
-                        cartItem.getQuantity()
-                        ,shoppingCart);
 
-                shoppingCart.add(shoppingCartItem);
-            };
+            shoppingCartItem = buildShoppingCartItem(cartItem.getProductId(),
+                    cartItem.getQuantity()
+                    ,shoppingCart);
+
+            shoppingCart.add(shoppingCartItem);
+
         }
         return shoppingCart;
     }
 
-    // add additional methods here
-
     // Creates a shopping cart item and combines quantities if the product already exists in the cart.
-    private ShoppingCartItem addItemsToShoppingCartsItems(int productID, int productQuantity,
-                                                          ShoppingCart shoppingCart){
+    private ShoppingCartItem buildShoppingCartItem(int productID, int productQuantity,
+                                                   ShoppingCart shoppingCart){
 
         ShoppingCartItem shoppingCartItem = new ShoppingCartItem();
         Product product = productService.getById(productID);
-        int exitingProductQuantity = 0;
+        int existingProductQuantity = 0;
 
         if (shoppingCart.contains(productID)){
-            exitingProductQuantity = shoppingCart.get(productID).getQuantity();
+            existingProductQuantity = shoppingCart.get(productID).getQuantity();
         }
 
         shoppingCartItem.setProduct(product);
-        shoppingCartItem.setQuantity(productQuantity + exitingProductQuantity);
+        shoppingCartItem.setQuantity(productQuantity + existingProductQuantity);
 
         return shoppingCartItem;
     }
@@ -76,17 +72,14 @@ public class ShoppingCartService
 
     // Adds a product to the user's cart and returns the updated shopping cart.
     public ShoppingCart addProductToCart(int productId, int userId){
-
-
-
         ShoppingCart shoppingCart;
-        int existProductQuantity = 0;
         shoppingCart = getByUserId(userId);
 
         if ((productService.getById(productId) == null) || productId <= 0){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
+        // Increase the quantity if the product is already in the cart.
         if (shoppingCart.contains(productId)){
             List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
             for (CartItem cartItem: cartItems){
@@ -97,13 +90,16 @@ public class ShoppingCartService
                 }
             }
 
-        }
-        CartItem cartItem = new CartItem();
+            // Add a new cart item with an initial quantity of one.
+        }else{
+            CartItem cartItem = new CartItem();
 
-        cartItem.setProductId(productId);
-        cartItem.setQuantity(cartItem.getQuantity() + existProductQuantity);
-        cartItem.setUserId(userId);
-        shoppingCartRepository.save(cartItem);
+            cartItem.setProductId(productId);
+            cartItem.setQuantity(1);
+            cartItem.setUserId(userId);
+            shoppingCartRepository.save(cartItem);
+        }
+
         shoppingCart = getByUserId(userId);
 
         return shoppingCart;
@@ -113,18 +109,20 @@ public class ShoppingCartService
     public ShoppingCart updateExistingProduct(int productId,
                                               int quantity, int userId){
         ShoppingCart shoppingCart = getByUserId(userId);
-        if (!shoppingCart.contains(productId) || (quantity <= 0)){
+        if (!shoppingCart.contains(productId)){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }else if (quantity <= 0){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
 
-        updateCartItemInSql(userId,productId,quantity);
+        updateCartItemQuantity(userId,productId,quantity);
         shoppingCart = getByUserId(userId);
 
         return shoppingCart;
     }
 
     // Updates the quantity of an existing cart item in the database.
-    private void updateCartItemInSql(int userId, int existingProductId,int quantity){
+    private void updateCartItemQuantity(int userId, int existingProductId, int quantity){
         List<CartItem> cartItems = shoppingCartRepository.findByUserId(userId);
 
         for (CartItem cartItem: cartItems){
@@ -136,10 +134,15 @@ public class ShoppingCartService
         }
     }
 
-    // Ensures the delete operation runs within a database transaction.
-    @Transactional
+
     // Removes all cart items belonging to the given user.
+    @Transactional
     public void deleteAllProductsInShoppingCart(int userId){
+
+        ShoppingCart shoppingCart = getByUserId(userId);
+        if (shoppingCart == null){
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+        }
 
         shoppingCartRepository.deleteByUserId(userId);
     }

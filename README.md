@@ -1,6 +1,6 @@
 # EasyShop
 
-EasyShop is an online store I worked on for my third Java capstone. I started with a Spring Boot API and a MySQL database. I fixed problems with product searches, then added a shopping cart, customer profiles, and checkout.
+EasyShop is an online store I worked on for my third Java capstone. I worked on a Spring Boot API connected to a MySQL database. I fixed issues with product searches and added features like a shopping cart, customer profiles, and checkout.
 
 The API returns product details, categories, and search results based on the user's filters. It also allows users to create an account, manage their shopping cart, update their profile, and place orders.
 

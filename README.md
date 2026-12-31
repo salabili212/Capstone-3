@@ -35,7 +35,7 @@ The home page shows the product categories.
 
 ### Product details
 
-The product page shows the price, description, and available stock.
+The product page shows the price, description.
 
 ![Headphones with the price, available stock, and Add to cart button](screenshots/details.jpg)
 

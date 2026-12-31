@@ -29,7 +29,7 @@ https://github.com/salabili212/Capstone-3.git
 
 ### Home page
 
-The home page shows the product categories and a search bar.
+The home page shows the product categories.
 
 ![EasyShop home page with the featured headphones and product categories](screenshots/home.jpg)
 

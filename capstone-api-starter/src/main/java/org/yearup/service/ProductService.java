@@ -61,7 +61,8 @@ public class ProductService
     public Product create(Product product)
     {
         // Validate product information and category existence before saving.
-        if (product.getName() == null || product.getName().isBlank() ||
+        if (!categoryRepository.existsById(product.getCategoryId()) ||
+                product.getName() == null || product.getName().isBlank() ||
                 product.getName().length() > 100 ||
                 product.getPrice() == null ||
                 product.getPrice().compareTo(BigDecimal.ZERO) < 0 ||
@@ -81,7 +82,8 @@ public class ProductService
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
-        if (product.getName() == null || product.getName().isBlank() ||
+        if (!categoryRepository.existsById(product.getCategoryId()) ||
+                product.getName() == null || product.getName().isBlank() ||
                 product.getName().length() > 100 ||
                 product.getPrice() == null ||
                 product.getPrice().compareTo(BigDecimal.ZERO) < 0 ||

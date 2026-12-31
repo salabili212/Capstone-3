@@ -61,10 +61,14 @@ public class ProductService
     public Product create(Product product)
     {
         // Validate product information and category existence before saving.
-        if ((product.getName() == null) || product.getName().trim().isEmpty() ||
-                !categoryRepository.existsById(product.getCategoryId()) ||
-                (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) < 0) ||
-                product.getStock() < 0 ){
+        if (product.getName() == null || product.getName().isBlank() ||
+                product.getName().length() > 100 ||
+                product.getPrice() == null ||
+                product.getPrice().compareTo(BigDecimal.ZERO) < 0 ||
+                product.getStock() < 0 ||
+                (product.getSubCategory() != null && product.getSubCategory().length() > 20) ||
+                (product.getImageUrl() != null && product.getImageUrl().length() > 200)) {
+
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
         return productRepository.save(product);
@@ -77,9 +81,14 @@ public class ProductService
             throw new ResponseStatusException(HttpStatus.NOT_FOUND);
         }
 
-        if ((product.getName() == null) || product.getName().trim().isEmpty() ||
-                (product.getPrice() == null || product.getPrice().compareTo(BigDecimal.ZERO) < 0) ||
-                product.getStock() < 0 ){
+        if (product.getName() == null || product.getName().isBlank() ||
+                product.getName().length() > 100 ||
+                product.getPrice() == null ||
+                product.getPrice().compareTo(BigDecimal.ZERO) < 0 ||
+                product.getStock() < 0 ||
+                (product.getSubCategory() != null && product.getSubCategory().length() > 20) ||
+                (product.getImageUrl() != null && product.getImageUrl().length() > 200)) {
+
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST);
         }
 

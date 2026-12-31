@@ -1,0 +1,109 @@
+
+*{box-sizing:border-box}
+body{margin:0;color:#101c2c;font:15px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0;font-weight:600}
+button:hover{opacity:.8}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+main,header{width:min(92%,1200px);margin:auto}
+.row,header,button,label,nav{display:flex;align-items:center;gap:10px}
+header{height:86px;gap:24px}
+.brand{font-size:26px;letter-spacing:-1.4px;font-weight:800}
+.brand b{display:grid;place-items:center;background:#1559ea;color:white;width:37px;height:37px;border-radius:12px;transform:rotate(-7deg)}
+label{margin:auto;background:#f3f5f8;border-radius:30px;padding:12px 18px;width:39%;color:#596678}
+input{border:0;outline:none;background:none;width:100%;min-width:0}
+label:focus-within{outline:2px solid #1559ea}
+.primary,.chip{border-radius:30px;padding:13px 20px;justify-content:center}
+.primary{background:#132135;color:white}
+#count{background:#adeee8;color:#102337;border-radius:18px;padding:3px 7px;font-size:12px}
+
+#hero{position:relative;overflow:hidden;background:#041322;color:white;border-radius:25px;isolation:isolate;padding:clamp(30px,4vw,60px);min-height:290px}
+#hero img{position:absolute;right:8%;top:0;height:100%;width:38%;object-fit:contain;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 17%,#000 83%,transparent)}
+#hero:before{content:'';position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 70% 50%,#085081,transparent 56%),linear-gradient(115deg,#102d50,#03101c 60%)}
+.eyebrow{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:2px;color:#91f3e6}
+h1{font-size:clamp(38px,5.4vw,76px);line-height:1;letter-spacing:-.06em;margin:18px 0 13px}
+p{line-height:1.5;color:#58667a}
+#hero p{color:#d2dfea;margin:0 0 27px;font-size:17px}
+#hero button{background:#9df4e6;color:#05253b}
+#hero small{position:absolute;right:4%;bottom:7%;color:#bad8ef;font-size:11px;letter-spacing:2px}
+h2{font-size:30px;letter-spacing:-1px;margin:0}
+.spread{justify-content:space-between}
+.toolbar{margin:34px 0 18px}
+select,.chip{border:1px solid #dde2ea;background:white;padding:10px 16px;border-radius:30px;font-size:14px}
+.active{background:#1559ea;color:white;border-color:#1559ea}
+nav{overflow:auto;white-space:nowrap;padding-bottom:6px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 20px;margin:16px 0 50px}
+article{min-width:0;position:relative}
+.photo{display:block;width:100%;overflow:hidden;border-radius:17px}
+.photo img{display:block;width:100%;aspect-ratio:1.17;object-fit:cover;transition:.35s}
+.photo:hover img{transform:scale(1.04)}
+.photo:hover{opacity:1}
+.heart,.round{width:36px;height:36px;justify-content:center;background:white;border-radius:50%}
+.heart{position:absolute;right:12px;top:12px}
+.love{color:#eb4265}
+.love svg{fill:currentColor}
+.round{background:#edf3ff;color:#1559ea;flex-shrink:0}
+.round:hover{background:#1559ea;color:white}
+article small{display:block;color:#617083;margin:14px 0 5px}
+.title{font-size:17px;letter-spacing:-.3px;text-align:left}
+article .row{margin-top:8px}
+strong{font-size:18px}
+footer{text-align:center;padding:25px;color:#617083;border-top:1px solid #eee;font-size:13px}
+dialog{width:min(94%,440px);border:0;border-radius:24px;padding:24px;color:inherit;max-height:90dvh}
+dialog::backdrop{background:#04162a80;backdrop-filter:blur(4px)}
+dialog h2{font-size:24px}
+.wide{width:100%;background:#1559ea;margin-top:20px}
+.line{border-bottom:1px solid #e5e8ee;padding:17px 0;gap:14px}
+.line img{width:72px;height:78px;border-radius:10px;object-fit:cover}
+.line div{flex:1}
+.line button{padding:5px 9px;background:#edf2fa;border-radius:8px}
+.detail{display:block;margin:16px auto;width:100%;height:min(34vh,310px);object-fit:cover;border-radius:16px}
+.muted{color:#627189;font-size:13px}
+.space{margin-top:16px}
+#empty{text-align:center;padding:20px 0 65px}
+#empty button{margin:15px auto}
+#notice{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;box-shadow:0 6px 25px #10203333;white-space:nowrap}
+ [hidden]{display:none!important}
+
+@media(max-width:850px){#grid{grid-template-columns:repeat(3,1fr)}
+header{gap:14px}
+#hero img{right:1%;width:44%}
+#hero p{font-size:14px}
+}
+
+@media(max-width:760px){header{flex-wrap:wrap;height:auto;padding:16px 0}
+.brand{margin-right:auto;font-size:22px}
+header label{order:5;width:100%}
+header .primary{padding:10px 13px}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+#hero{padding:26px 20px;min-height:240px}
+#hero img{width:56%;right:-9%;object-fit:contain;opacity:.86}
+h1{max-width:57%;font-size:39px}
+#hero p{max-width:54%;font-size:13px;margin-bottom:16px}
+#hero small{display:none}
+#hero button{font-size:13px;padding:10px 14px}
+.eyebrow{font-size:9px}
+.title{font-size:15px}
+h2{font-size:23px}
+select{font-size:12px;padding:8px;max-width:43%}
+.toolbar{margin-top:23px}
+.heart{top:7px;right:7px;width:31px;height:31px}
+.heart svg{width:17px}
+.photo img{aspect-ratio:1}
+.chip{font-size:13px;padding:9px 12px}
+strong{font-size:16px}
+}
+
+
+#advanced{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;align-items:center}
+#advanced input,form input{padding:12px;border:1px solid #ced6df;border-radius:10px}
+#advanced input{width:120px}
+form label{display:block;border-radius:0;background:none;padding:5px 0;width:100%;font-size:13px}
+form input{display:block;font-size:16px;color:#132135;margin-top:5px}
+form label:focus-within{outline:none}form input:focus{border-color:#1559ea}
+.error{color:#a41c30}button:disabled{cursor:default;opacity:.55}
+#status{text-align:center}#filters{flex-wrap:wrap}
+#account{max-width:130px;overflow:hidden;display:block;text-overflow:ellipsis;white-space:nowrap}
+dialog p,.title,dialog h2{overflow-wrap:anywhere}
+@media(max-width:760px){header{gap:10px}#account{font-size:13px;max-width:72px}header .primary{padding:9px}#advanced select{max-width:100%}}

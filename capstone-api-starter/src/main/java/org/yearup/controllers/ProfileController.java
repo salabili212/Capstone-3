@@ -16,33 +16,31 @@ import java.security.Principal;
 public class ProfileController {
 
     private final UserService userService;
-    ProfileService profileService;
+    private final ProfileService profileService;
 
-    // Injects the ProfileService into the controller.
     public ProfileController(ProfileService profileService, UserService userService){
         this.profileService = profileService;
         this.userService = userService;
     }
 
+    // Returns the profile of the currently logged-in user.
     @GetMapping("")
     @PreAuthorize("isAuthenticated()")
-    // Returns the profile of the currently logged-in user.
     public ResponseEntity<Profile> getProfile(Principal principal){
         Profile userProfile;
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
-
         userProfile = profileService.getUserProfile(userId);
         return ResponseEntity.status(200).body(userProfile);
 
     }
 
+
+    // Updates the logged-in user's profile and returns the updated profile.
     @PutMapping("")
     @PreAuthorize("isAuthenticated()")
-    // Updates the logged-in user's profile and returns the updated profile.
     public ResponseEntity<Profile> updateProfile(@RequestBody Profile newProfile,Principal principal){
-        Profile userProfile = new Profile();
         String userName = principal.getName();
         User user = userService.getByUserName(userName);
         int userId = user.getId();
